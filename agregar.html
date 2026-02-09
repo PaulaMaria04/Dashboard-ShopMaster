@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Nuevos Productos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin-bg"> <div class="form-container">
+    <h1>nuevos Productos</h1>
+    
+    <form id="form-alta">
+      <div class="form-group">
+        <label>Nombre del producto:</label>
+        <input type="text" id="nombre" placeholder="Ej. iPhone 15" required>
+      </div>
+
+      <div class="form-group">
+        <label>Precio ($):</label>
+        <input type="number" id="precio" step="0.01" required>
+      </div>
+
+      <div class="form-group">
+        <label>Categoría:</label>
+        <select id="categoria">
+          <option value="beauty">Beauty</option>
+          <option value="fragrances">Fragrances</option>
+          <option value="furniture">Furniture</option>
+          <option value="groceries">Groceries</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Descripción:</label>
+        <textarea id="descripcion" rows="4"></textarea>
+      </div>
+
+      <div class="botones-form">
+        <button type="button" onclick="window.location.href='index.htm'">Volver</button>
+        <button type="submit">Guardar Producto</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('form-alta').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const nuevoProducto = {
+        title: document.getElementById('nombre').value,
+        price: parseFloat(document.getElementById('precio').value),
+        category: document.getElementById('categoria').value,
+        description: document.getElementById('descripcion').value
+      };
+
+      try {
+        const respuesta = await fetch('https://dummyjson.com/products/add', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(nuevoProducto)
+        });
+        
+        const resultado = await respuesta.json();
+        alert(`¡Éxito! Producto creado con ID: ${resultado.id}`);
+        window.location.href = 'index.html'; 
+      } catch (error) {
+        alert('Error al guardar el producto');
+      }
+    });
+  </script>
+</body>
+</html>

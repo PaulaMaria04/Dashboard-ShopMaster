@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>ShopMaster Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin-bg">
+  <div class="container">
+    <h1 class="main-title">Administrador</h1>
+    
+    <div class="search-container">
+      <input type="text" id="input-busqueda" placeholder="Presiona Enter para buscar...">
+      <button id="boton-buscar">🔍</button>
+    </div>
+
+    <div class="admin-actions">
+      <a href="agregar.html" class="link-nuevo"> Nuevo Producto</a>
+      <div class="filters">
+        <label>Categoría: 
+          <select id="select-categoria"><option value="">Todas</option></select>
+        </label>
+        <label>Ordenar: 
+          <select id="select-orden">
+            <option value="id-asc">ID (Menor a Mayor)</option>
+            <option value="id-desc">ID (Mayor a Menor)</option>
+            <option value="title-asc">Título (A-Z)</option>
+            <option value="price-asc">Precio (Menor a Mayor)</option>
+            <option value="price-desc">Precio (Mayor a Menor)</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Imagen</th>
+          <th>Producto</th>
+          <th>Categoría</th>
+          <th>Precio</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="cuerpo-tabla"></tbody>
+    </table>
+
+    <div class="pagination">
+      <button id="btn-ant">Anterior</button>
+      <span id="page-info">Página 1</span>
+      <button id="btn-sig">Siguiente</button>
+    </div>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>

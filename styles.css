@@ -1,0 +1,54 @@
+.admin-bg {
+    background-color: #d1d8e0; 
+    font-family: sans-serif;
+    padding: 40px; 
+}
+
+.main-title { 
+    font-size: 3rem; 
+    color: #333; 
+    margin-bottom: 30px; 
+}
+
+.search-container {
+    background: white;
+    border-radius: 25px;
+    padding: 8px 25px; 
+    display: flex;
+    max-width: 600px;
+    margin-bottom: 40px; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.admin-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.filters label {
+    margin-left: 20px;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px; 
+}
+
+.admin-table th {
+    text-align: left; 
+    padding: 12px 10px; 
+    border-bottom: 2px solid rgba(0,0,0,0.1); 
+}
+
+.admin-table td { 
+    padding: 15px 10px; 
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+button {
+    cursor: pointer; 
+    padding: 8px 15px; 
+}
